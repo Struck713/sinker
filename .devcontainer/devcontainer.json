@@ -1,5 +1,5 @@
 {
-  "name": "webhook-monitor (Go)",
+  "name": "sinker (Go)",
   "image": "mcr.microsoft.com/devcontainers/go:1",
   "customizations": {
     "vscode": {

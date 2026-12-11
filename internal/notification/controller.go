@@ -3,8 +3,8 @@ package notification
 import (
 	"net/http"
 
-	"github.com/Struck713/webhook-relay/internal/notifier"
-	"github.com/Struck713/webhook-relay/internal/webhook"
+	"github.com/Struck713/sinker/internal/notifier"
+	"github.com/Struck713/sinker/internal/webhook"
 	"github.com/labstack/echo/v5"
 )
 

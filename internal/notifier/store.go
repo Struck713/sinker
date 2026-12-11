@@ -3,7 +3,7 @@ package notifier
 import (
 	"context"
 
-	"github.com/Struck713/webhook-relay/internal/db"
+	"github.com/Struck713/sinker/internal/db"
 )
 
 type Store struct {

@@ -1,4 +1,4 @@
-module github.com/Struck713/webhook-relay
+module github.com/Struck713/sinker
 
 go 1.27.4
 
