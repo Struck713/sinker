@@ -4,14 +4,15 @@ import (
 	"net/http"
 	"strconv"
 
+	"github.com/Struck713/sinker/internal/db"
 	"github.com/labstack/echo/v5"
 )
 
 type Controller struct {
-	store *Store
+	store Store
 }
 
-func NewController(store *Store) *Controller {
+func NewController(store Store) *Controller {
 	return &Controller{store: store}
 }
 
@@ -23,12 +24,13 @@ func (c *Controller) Create(e *echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 
-	err := c.store.CreateNotifier(ctx, req.Slug, req.Name, req.Color, req.Url)
+	params := db.CreateNotifierParams{Slug: req.Slug, Name: req.Name, Color: int64(req.Color), Url: req.Url}
+	notifier, err := c.store.CreateNotifier(ctx, params)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 
-	return e.JSON(http.StatusCreated, req)
+	return e.JSON(http.StatusCreated, notifier)
 }
 
 func (c *Controller) Delete(e *echo.Context) error {
@@ -63,7 +65,8 @@ func (c *Controller) Update(e *echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 
-	if err := c.store.UpdateNotifier(ctx, id, req.Name, req.Color, req.Url); err != nil {
+	params := db.UpdateNotifierParams{ID: id, Name: req.Name, Color: int64(req.Color), Url: req.Url}
+	if err := c.store.UpdateNotifier(ctx, params); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 

@@ -1,0 +1,11 @@
+version: "2"
+sql:
+  - engine: "sqlite"
+    queries:
+      - ./sql/notifier.sql
+      - ./sql/notification.sql
+    schema: "./sql/schema.sql"
+    gen:
+      go:
+        package: "db"
+        out: "./internal/db"

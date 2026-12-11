@@ -3,18 +3,17 @@ package notification
 import (
 	"net/http"
 
-	"github.com/Struck713/sinker/internal/notifier"
+	"github.com/Struck713/sinker/internal/db"
 	"github.com/Struck713/sinker/internal/webhook"
 	"github.com/labstack/echo/v5"
 )
 
 type Controller struct {
-	notificationStore *Store
-	notifierStore     *notifier.Store
+	store Store
 }
 
-func NewController(notificationStore *Store, notifierStore *notifier.Store) *Controller {
-	return &Controller{notificationStore: notificationStore, notifierStore: notifierStore}
+func NewController(store Store) *Controller {
+	return &Controller{store: store}
 }
 
 type NotifyRequest struct {
@@ -25,7 +24,7 @@ func (c *Controller) Notify(e *echo.Context) error {
 	ctx := e.Request().Context()
 
 	slug := e.Param("slug")
-	notifier, err := c.notifierStore.GetNotifierIdBySlug(ctx, slug)
+	notifier, err := c.store.GetNotifierIdBySlug(ctx, slug)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
@@ -35,7 +34,8 @@ func (c *Controller) Notify(e *echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 
-	if err := c.notificationStore.CreateNotification(ctx, notifier.Id, req.Message); err != nil {
+	params := db.CreateNotificationParams{NotifierID: notifier.ID, Message: req.Message}
+	if _, err := c.store.CreateNotification(ctx, params); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 

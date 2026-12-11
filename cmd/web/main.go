@@ -2,27 +2,32 @@ package main
 
 import (
 	"context"
-	"log"
+	"database/sql"
+	"fmt"
 	"net/http"
 
-	"github.com/Struck713/sinker/internal/db"
+	queries "github.com/Struck713/sinker/internal/db"
 	"github.com/Struck713/sinker/internal/notification"
 	"github.com/Struck713/sinker/internal/notifier"
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
 )
 
+// go:embed ./sql/schema.sql
+var ddl string
+
 func main() {
 
 	ctx := context.Background()
 
-	database := db.New()
-	if err := database.Connect(ctx); err != nil {
-		log.Fatalf("failed to connect to db")
+	db, err := sql.Open("sqlite", "./app.db")
+	if err != nil {
+		fmt.Errorf("failed to open db: %s", err.Error())
 	}
 
-	if err := database.Migrate(ctx); err != nil {
-		log.Fatalf("failed to migrate: %s", err)
+	// create tables
+	if _, err := db.ExecContext(ctx, ddl); err != nil {
+		fmt.Errorf("failed to write schema: %s", err.Error())
 	}
 
 	e := echo.New()
@@ -32,9 +37,10 @@ func main() {
 	// health check
 	e.GET("/", func(e *echo.Context) error { return e.NoContent(http.StatusOK) })
 
+	store := queries.New(db)
+
 	// notifier controller
-	notifierStore := notifier.NewStore(database)
-	notifierController := notifier.NewController(notifierStore)
+	notifierController := notifier.NewController(store)
 	notifier := e.Group("/notifier")
 	{
 		notifier.POST("", notifierController.Create)
@@ -43,8 +49,7 @@ func main() {
 	}
 
 	// notification controller
-	notificationStore := notification.NewStore(database)
-	notificationController := notification.NewController(notificationStore, notifierStore)
+	notificationController := notification.NewController(store)
 	e.POST("/:slug", notificationController.Notify)
 
 	if err := e.Start(":1323"); err != nil {
