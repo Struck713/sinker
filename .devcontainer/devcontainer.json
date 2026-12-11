@@ -1,0 +1,15 @@
+{
+  "name": "webhook-monitor (Go)",
+  "image": "mcr.microsoft.com/devcontainers/go:1",
+  "customizations": {
+    "vscode": {
+      "extensions": ["golang.go"],
+      "settings": {
+        "go.toolsManagement.autoUpdate": true,
+        "go.useLanguageServer": true
+      }
+    }
+  },
+  "postCreateCommand": "go version",
+  "remoteUser": "vscode"
+}
