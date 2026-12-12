@@ -1,5 +1,5 @@
 package notification
 
-type Notification struct {
+type NotifyRequest struct {
 	Message string `json:"message"`
 }

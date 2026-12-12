@@ -1,6 +1,6 @@
 PRAGMA foreign_keys = ON;
 
-CREATE TABLE notifier (
+CREATE TABLE IF NOT EXISTS notifier (
     id INTEGER PRIMARY KEY,
     type VARCHAR(128) NOT NULL,
     name VARCHAR(128) NOT NULL,
@@ -9,7 +9,7 @@ CREATE TABLE notifier (
     color INTEGER NOT NULL
 );
 
-CREATE TABLE notifications (
+CREATE TABLE IF NOT EXISTS notifications (
     id INTEGER PRIMARY KEY,
     notifier_id INTEGER NOT NULL,
     message TEXT NOT NULL,

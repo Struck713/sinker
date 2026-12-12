@@ -4,7 +4,6 @@ import (
 	"net/http"
 
 	"github.com/Struck713/sinker/internal/db"
-	"github.com/Struck713/sinker/internal/webhook"
 	"github.com/labstack/echo/v5"
 )
 
@@ -14,10 +13,6 @@ type Controller struct {
 
 func NewController(store Store) *Controller {
 	return &Controller{store: store}
-}
-
-type NotifyRequest struct {
-	Message string `json:"message"`
 }
 
 func (c *Controller) Notify(e *echo.Context) error {
@@ -39,35 +34,7 @@ func (c *Controller) Notify(e *echo.Context) error {
 		return echo.NewHTTPError(http.StatusBadRequest, err.Error())
 	}
 
-	webhook := webhook.Webhook{
-		Username: notifier.Name,
-		Embeds: []webhook.Embed{
-			webhook.Embed{
-				Author: webhook.Author{
-					Url:     "https://cdn.britannica.com/70/234870-050-D4D024BB/Orange-colored-cat-yawns-displaying-teeth.jpg",
-					Name:    "name",
-					IconUrl: "https://cdn.britannica.com/70/234870-050-D4D024BB/Orange-colored-cat-yawns-displaying-teeth.jpg",
-				},
-				Thumbnail: webhook.Url{
-					Url: "https://cdn.britannica.com/70/234870-050-D4D024BB/Orange-colored-cat-yawns-displaying-teeth.jpg",
-				},
-				Image: webhook.Url{
-					Url: "https://cdn.britannica.com/70/234870-050-D4D024BB/Orange-colored-cat-yawns-displaying-teeth.jpg",
-				},
-				Title:       "title",
-				Url:         "https://cdn.britannica.com/70/234870-050-D4D024BB/Orange-colored-cat-yawns-displaying-teeth.jpg",
-				Description: "description",
-				Color:       144231,
-				Fields:      []webhook.Field{},
-				Footer: webhook.Footer{
-					Text: "footer",
-				},
-			},
-		},
-	}
-	if err := webhook.Send(ctx, notifier.Url); err != nil {
-		return echo.NewHTTPError(http.StatusInternalServerError, err.Error())
-	}
+	// notifiers.Handlers[notifier.Type].Send(ctx, notifier, req.Message)
 
 	return e.JSON(http.StatusCreated, req)
 }

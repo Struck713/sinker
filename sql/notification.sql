@@ -4,4 +4,4 @@ VALUES (?, ?)
 RETURNING *;
 
 -- name: GetNotifications :many
-SELECT 'message' FROM notifications WHERE notifier_id=?;
+SELECT * FROM notifications WHERE notifier_id=?;

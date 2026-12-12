@@ -10,13 +10,14 @@ import (
 )
 
 const createNotifier = `-- name: CreateNotifier :one
-INSERT INTO notifier (slug, name, color, url) 
-VALUES (?, ?, ?, ?)
+INSERT INTO notifier (slug, type, name, color, url) 
+VALUES (?, ?, ?, ?, ?)
 RETURNING id, type, name, slug, url, color
 `
 
 type CreateNotifierParams struct {
 	Slug  string
+	Type  string
 	Name  string
 	Color int64
 	Url   string
@@ -25,6 +26,7 @@ type CreateNotifierParams struct {
 func (q *Queries) CreateNotifier(ctx context.Context, arg CreateNotifierParams) (Notifier, error) {
 	row := q.db.QueryRowContext(ctx, createNotifier,
 		arg.Slug,
+		arg.Type,
 		arg.Name,
 		arg.Color,
 		arg.Url,
@@ -66,6 +68,33 @@ func (q *Queries) GetNotifierIdBySlug(ctx context.Context, slug string) (Notifie
 		&i.Color,
 	)
 	return i, err
+}
+
+const getNotifiers = `-- name: GetNotifiers :many
+SELECT name FROM notifier
+`
+
+func (q *Queries) GetNotifiers(ctx context.Context) ([]string, error) {
+	rows, err := q.db.QueryContext(ctx, getNotifiers)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []string
+	for rows.Next() {
+		var name string
+		if err := rows.Scan(&name); err != nil {
+			return nil, err
+		}
+		items = append(items, name)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const updateNotifier = `-- name: UpdateNotifier :exec

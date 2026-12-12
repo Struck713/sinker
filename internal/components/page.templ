@@ -1,0 +1,26 @@
+package components
+
+import "github.com/Struck713/sinker/internal/db"
+
+templ Page(notifiers []string, active string, notifications []db.Notification) {
+	@Layout(pageTitle(active)) {
+		<div class="d-flex h-100">
+			@Sidebar(notifiers, active)
+			<main class="flex-grow-1 h-100 overflow-auto">
+				if active == "" {
+					@EmptyState()
+				} else {
+					@Feed(active, notifications)
+				}
+			</main>
+		</div>
+		@NewChannelModal()
+	}
+}
+
+func pageTitle(active string) string {
+	if active == "" {
+		return "Feed Navigator"
+	}
+	return active + " · Feed Navigator"
+}

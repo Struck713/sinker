@@ -28,22 +28,22 @@ func (q *Queries) CreateNotification(ctx context.Context, arg CreateNotification
 }
 
 const getNotifications = `-- name: GetNotifications :many
-SELECT 'message' FROM notifications WHERE notifier_id=?
+SELECT id, notifier_id, message FROM notifications WHERE notifier_id=?
 `
 
-func (q *Queries) GetNotifications(ctx context.Context, notifierID int64) ([]string, error) {
+func (q *Queries) GetNotifications(ctx context.Context, notifierID int64) ([]Notification, error) {
 	rows, err := q.db.QueryContext(ctx, getNotifications, notifierID)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	var items []string
+	var items []Notification
 	for rows.Next() {
-		var column_1 string
-		if err := rows.Scan(&column_1); err != nil {
+		var i Notification
+		if err := rows.Scan(&i.ID, &i.NotifierID, &i.Message); err != nil {
 			return nil, err
 		}
-		items = append(items, column_1)
+		items = append(items, i)
 	}
 	if err := rows.Close(); err != nil {
 		return nil, err

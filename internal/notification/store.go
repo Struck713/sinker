@@ -8,6 +8,6 @@ import (
 
 type Store interface {
 	CreateNotification(context.Context, db.CreateNotificationParams) (db.Notification, error)
-	GetNotifications(context.Context, int64) ([]string, error)
+	GetNotifications(context.Context, int64) ([]db.Notification, error)
 	GetNotifierIdBySlug(context.Context, string) (db.Notifier, error)
 }

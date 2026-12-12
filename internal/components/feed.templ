@@ -1,0 +1,44 @@
+package components
+
+import "github.com/Struck713/sinker/internal/db"
+
+templ EmptyState() {
+	<div class="h-100 d-flex flex-column justify-content-center align-items-center text-secondary">
+		<i class="bi bi-arrow-left-circle fs-1 mb-2"></i>
+		<p class="mb-0">Select an item on the left to open its feed.</p>
+	</div>
+}
+
+templ Feed(title string, notifications []db.Notification) {
+	@FeedHeader(title)
+	<div class="p-4">
+		@Composer()
+		for _, n := range notifications {
+			@NotificationCard(n)
+		}
+	</div>
+}
+
+templ FeedHeader(title string) {
+	<div class="bg-white border-bottom px-4 py-3 sticky-top">
+		<h4 class="mb-0">{ title }</h4>
+		<small class="text-secondary">Latest activity</small>
+	</div>
+}
+
+templ Composer() {
+	<div class="card feed-card mb-4">
+		<div class="card-body">
+			<textarea class="form-control mb-2" rows="2" placeholder="Write something..."></textarea>
+			<div class="text-end"><button type="button" class="btn btn-sm btn-primary">Post</button></div>
+		</div>
+	</div>
+}
+
+templ NotificationCard(notification db.Notification) {
+	<div class="card feed-card mb-3">
+		<div class="card-body">
+			<p class="mb-2">{ notification.Message }</p>
+		</div>
+	</div>
+}
