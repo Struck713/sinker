@@ -12,7 +12,6 @@ templ EmptyState() {
 templ Feed(title string, notifications []db.Notification) {
 	@FeedHeader(title)
 	<div class="p-4">
-		@Composer()
 		for _, n := range notifications {
 			@NotificationCard(n)
 		}
@@ -23,15 +22,6 @@ templ FeedHeader(title string) {
 	<div class="bg-white border-bottom px-4 py-3 sticky-top">
 		<h4 class="mb-0">{ title }</h4>
 		<small class="text-secondary">Latest activity</small>
-	</div>
-}
-
-templ Composer() {
-	<div class="card feed-card mb-4">
-		<div class="card-body">
-			<textarea class="form-control mb-2" rows="2" placeholder="Write something..."></textarea>
-			<div class="text-end"><button type="button" class="btn btn-sm btn-primary">Post</button></div>
-		</div>
 	</div>
 }
 

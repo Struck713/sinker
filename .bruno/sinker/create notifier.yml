@@ -5,14 +5,12 @@ info:
 
 http:
   method: POST
-  url: http://localhost:1323/notifier
+  url: http://localhost:1323/a
   body:
     type: json
     data: |-
       {
-        "name": "Test",
-        "slug": "test",
-        "color": 0
+        "message": "test message"
       }
   auth: inherit
 
