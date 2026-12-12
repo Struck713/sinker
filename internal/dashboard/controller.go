@@ -1,9 +1,9 @@
-package web
+package dashboard
 
 import (
 	"net/http"
 
-	"github.com/Struck713/sinker/internal/components"
+	"github.com/Struck713/sinker/internal/dashboard/components"
 	"github.com/Struck713/sinker/internal/db"
 	"github.com/labstack/echo/v5"
 )

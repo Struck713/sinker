@@ -1,4 +1,4 @@
-package web
+package dashboard
 
 type CreateRequest struct {
 	Slug  string `form:"slug"`

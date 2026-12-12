@@ -6,9 +6,9 @@ import (
 	_ "embed"
 	"log"
 
+	"github.com/Struck713/sinker/internal/dashboard"
 	queries "github.com/Struck713/sinker/internal/db"
 	"github.com/Struck713/sinker/internal/notification"
-	"github.com/Struck713/sinker/internal/web"
 	schema "github.com/Struck713/sinker/sql"
 	"github.com/a-h/templ"
 	"github.com/labstack/echo/v5"
@@ -42,11 +42,11 @@ func main() {
 	e.Use(middleware.RequestLogger())
 	e.Use(middleware.Recover())
 
-	webController := web.NewController(store)
+	dsahboardController := dashboard.NewController(store)
 	notificationController := notification.NewController(store)
-	e.GET("/", webController.Get)
-	e.POST("/", webController.Create)
-	e.GET("/:slug", webController.Get)
+	e.GET("/", dsahboardController.Get)
+	e.POST("/", dsahboardController.Create)
+	e.GET("/:slug", dsahboardController.Get)
 	e.POST("/:slug", notificationController.Notify)
 
 	if err := e.Start(":1323"); err != nil {
